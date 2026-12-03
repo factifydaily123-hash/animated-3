@@ -307,12 +307,17 @@ def hero_sprite(pose, expr, blink, k=1.0):
         c.rr(K(236, 316, 404, 620), 44 * k, fill=HOODIE + (255,))
         c.rr(K(236, 316, 404, 350), 18 * k, fill=(120, 124, 154, 255))
     if pose == "sitting":
-        c.rr(K(232, 300, 408, 560), 60 * k, fill=HOODIE + (255,))
+        c.rr(K(222, 290, 418, 640), 70 * k, fill=HOODIE + (255,))                          # seedha baitha dhad
+        c.rr(K(222, 290, 418, 322), 16 * k, fill=(120, 124, 154, 255))
     c.ell(K(hx - R, hy - R, hx + R, hy + R), fill=HEAD_D + (255,))
     c.ell(K(hx - R + 4, hy - R + 4, hx + R - 7, hy + R - 8), fill=HEAD + (255,))
     ink = (12, 12, 18, 255)
     ey, ex = hy - 6, 36
-    if blink or expr == "blank":
+    asleep = pose == "lying" and expr in ("neutral", "blank")
+    if asleep:                                                                           # soya hua: band aankhein
+        for sx in (-1, 1):
+            c.arc(K(hx + sx * ex - 16, ey - 12, hx + sx * ex + 16, ey + 12), 20, 160, ink, 6 * k)
+    elif blink or expr == "blank":
         for sx in (-1, 1):
             c.line([K(hx + sx * ex - 14, ey)[:2], K(hx + sx * ex + 14, ey)[:2]], ink, 6 * k)
     elif expr == "shocked":
@@ -342,8 +347,8 @@ def hero_sprite(pose, expr, blink, k=1.0):
         c.ell(K(hx - 6, my - 2, hx + 6, my + 10), fill=ink)
     else:
         c.line([K(hx - 18, my)[:2], K(hx + 18, my)[:2]], ink, 5 * k)
-    if pose in ("lying", "peek", "sitting"):
-        top = {"lying": hy + 62, "peek": hy + 20, "sitting": hy + 190}[pose]
+    if pose == "peek":
+        top = hy + 20
         c.rr(K(hx - 190, top, hx + 330, top + 330), 70 * k, fill=BLANKET + (255,))
         c.rr(K(hx - 190, top, hx + 330, top + 30), 30 * k, fill=(72, 106, 190, 255))
     arr = c.out()
@@ -353,6 +358,47 @@ def hero_sprite(pose, expr, blink, k=1.0):
 
 
 HERO_POS = {"lying": (0.235, 0.466, 1.0), "sitting": (0.235, 0.40, 1.0), "standing": (0.5, 0.40, 1.0), "peek": (0.5, 0.40, 1.7), "closeup": (0.5, 0.40, 2.3)}
+
+
+BED_TOP = 0.50          # bg_bedroom mein blanket ki upar wali line (H ka hissa)
+BLK, BLK_HI = (46, 72, 142), (68, 102, 184)
+
+
+def _mound(img, xs, ys):
+    """Blanket ke neeche jism ka ubhaar: profile (xs, ys as W/H fractions) ko fill + highlight."""
+    px = np.linspace(xs[0], xs[-1], 60)
+    py = np.interp(px, xs, ys)
+    pts = [(int(x * W), int(y * H)) for x, y in zip(px, py)]
+    poly = np.array(pts + [(pts[-1][0], int(0.56 * H)), (pts[0][0], int(0.56 * H))], np.int32)
+    cv2.fillPoly(img, [poly], BLK, cv2.LINE_AA)
+    cv2.polylines(img, [np.array(pts, np.int32)], False, BLK_HI, 12, cv2.LINE_AA)
+
+
+def _cover(img, bg, pose, px, py, lt, expr="neutral"):
+    """Hero paste hone ke baad: bg ka blanket wapas upar (dhad blanket ke ANDAR dikhe) + pose-wise ubhaar/haath."""
+    y0, y1, x0, x1 = int(BED_TOP * H), int(0.66 * H), int(0.08 * W), int(0.92 * W)
+    reg = get_bg(bg)[y0:y1, x0:x1].astype(np.int32)
+    pil = (np.abs(reg - np.array((196, 203, 224))).sum(-1) < 90) & ((np.arange(y0, y1) < int(0.53 * H))[:, None])
+    reg[pil] = BLK_HI                                                                    # takiye ka neeche wala hissa blanket ke neeche chhup jaye
+    pil2 = (np.abs(reg - np.array((196, 203, 224))).sum(-1) < 90)
+    reg[pil2] = BLK
+    img[y0:y1, x0:x1] = reg.astype(np.uint8)
+    cx, cy = int(px * W), int(py * H)
+    if pose == "lying":                                                                  # lete hue: poora jism blanket ke neeche ek lambe ubhaar mein
+        _mound(img, [0.30, 0.36, 0.44, 0.56, 0.68, 0.78, 0.86, 0.92], [0.500, 0.486, 0.481, 0.490, 0.488, 0.474, 0.484, 0.500])
+        # Zzz (upar uthte hue)
+        for i in range(3 if expr in ("neutral", "blank") else 0):                        # Zzz sirf jab soya ho (jaag gaya to nahi)
+            ph = (lt * 0.5 + i / 3.0) % 1.0
+            zx, zy = cx + 140 + int(ph * 50) + i * 6, cy - 90 - int(ph * 150)
+            col = np.array((170, 182, 230), np.float32) * (1 - ph) + np.array((40, 50, 90), np.float32) * ph
+            cv2.putText(img, "Z", (zx, zy), cv2.FONT_HERSHEY_DUPLEX, 1.6 - i * 0.35, tuple(int(v) for v in col), 3, cv2.LINE_AA)
+    else:                                                                                # baitha hua: ghutne khade (blanket mein tent) + dono haath blanket par
+        _mound(img, [0.40, 0.50, 0.60, 0.72, 0.84, 0.92], [0.500, 0.466, 0.458, 0.468, 0.488, 0.500])
+        for sx in (-1, 1):
+            sh = (cx + sx * 80, cy + 120)
+            hd = (cx + sx * 100, int(BED_TOP * H) - 4)
+            cv2.line(img, sh, hd, HOODIE, 42, cv2.LINE_AA)
+            cv2.circle(img, hd, 24, HEAD, -1, cv2.LINE_AA)
 
 
 def draw_hero(img, sc, lt, bg):
@@ -369,9 +415,10 @@ def draw_hero(img, sc, lt, bg):
     jx = math.sin(lt * 53) * 3.5 if expr in ("scared", "shocked") else 0
     by = math.sin(lt * 2.3) * 4 * k
     paste(img, arr, px * W - ax + jx, py * H - ay + by)
+    if pose in ("lying", "sitting"):
+        _cover(img, bg, pose, px, py, lt, expr)
 
 
-# ================================================================== glowing eyes
 EYE_POS = {"under_bed": (0.50, 0.70, 1.0), "window": (0.71, 0.205, 0.8), "door": (0.50, 0.40, 1.0), "hallway": (0.50, 0.435, 0.55), "corner": (0.13, 0.50, 1.0), "behind": (0.50, 0.215, 1.9)}
 _EYES = {}
 
@@ -495,6 +542,20 @@ def phone_sprite(ph, nvis, pop, cprog, dots, clock_txt):
         c.text((PW / 2, 190), ph.get("stamp") or "Thursday", 30, (230, 232, 244, 230), anchor="mm")
         c.text((PW / 2, 330), clock_txt, 190, (255, 255, 255, 255), anchor="mm")
         c.rr([PW / 2 - 90, PH - BZ - 30, PW / 2 + 90, PH - BZ - 22], 4, fill=(255, 255, 255, 200))
+        nf = ph.get("notif")
+        if nf and nvis >= 1:                                                              # topic wali notification (upar se slide hoke aati hai)
+            fb, fr = fnt(30), fnt(27, False)
+            lines = wrap(nf["text"], fr, 400)[:2] or [""]
+            bh = 92 + len(lines) * 36
+            yo = 470 - int((1 - pop / 4.0) * 60)
+            c.rr([40, yo, PW - 40, yo + bh], 38, fill=(70, 78, 118, 240), outline=(120, 130, 170, 120), width=2)
+            c.rr([62, yo + 24, 122, yo + 84], 15, fill=(52, 199, 89, 255))                # Messages jaisa green icon
+            c.ell([73, yo + 38, 111, yo + 66], fill=(255, 255, 255, 255))
+            c.poly([(82, yo + 62), (80, yo + 74), (95, yo + 64)], (255, 255, 255, 255))
+            c.text((142, yo + 20), nf["title"], 30, (255, 255, 255, 255), anchor="la")
+            c.text((PW - 66, yo + 24), "now", 22, (190, 196, 220, 255), bold=False, anchor="ra")
+            for li, ln in enumerate(lines):
+                c.text((142, yo + 62 + li * 36), ln, 27, (226, 230, 246, 255), bold=False, anchor="la")
         return _PH.setdefault(key, c.out())
     stamp, items, circ = layout(ph)
     c.rr([BZ, BZ, PW - BZ, PH - BZ], 56, fill=(250, 250, 252, 255))
@@ -546,19 +607,30 @@ def phone_sprite(ph, nvis, pop, cprog, dots, clock_txt):
 
 
 _HAND = []
+HAND_TIP = (200, 165)                                            # fingertip ki jagah sprite ke andar
 
 
 def hand_sprite():
+    """Seedha kaata hua haath: kalai -> hatheli -> shahadat ki ungli (screen touch) + 3 mudi ungliyan + angoothha."""
     if not _HAND:
-        c = Cv(460, 760, 2)
-        skin, edge = (236, 226, 206, 255), (150, 140, 124, 255)
-        c.line([(440, 750), (130, 190)], edge, 78)
-        c.line([(440, 750), (130, 190)], skin, 66)
-        c.ell([84, 130, 176, 232], fill=edge)
-        c.ell([90, 136, 170, 226], fill=skin)
-        c.line([(130, 160), (96, 50)], edge, 40)
-        c.line([(130, 160), (96, 50)], skin, 30)
-        c.ell([140, 150, 200, 190], fill=skin, outline=edge, width=3)
+        c = Cv(540, 880, 2)
+        skin, edge, nail = (238, 226, 206, 255), (120, 108, 96, 255), (250, 214, 204, 255)
+        shapes = [("l", [(500, 880), (360, 500)], 128), ("rr", (232, 330, 452, 580), 96),
+                  ("l", [(292, 410), (200, 196)], 60),
+                  ("e", (318, 292, 388, 372)), ("e", (366, 312, 436, 392)), ("e", (408, 344, 468, 424)),
+                  ("l", [(252, 510), (210, 440)], 50)]
+        for pass_edge in (True, False):
+            col, g = (edge, 8) if pass_edge else (skin, 0)
+            for sh in shapes:
+                if sh[0] == "l":
+                    c.line(sh[1], col, sh[2] + g)
+                elif sh[0] == "rr":
+                    b = sh[1]; c.rr([b[0] - g / 2, b[1] - g / 2, b[2] + g / 2, b[3] + g / 2], 96, fill=col)
+                else:
+                    b = sh[1]; c.ell([b[0] - g / 2, b[1] - g / 2, b[2] + g / 2, b[3] + g / 2], fill=col)
+        c.line([(330, 372), (352, 384)], edge, 4)                                         # ungliyon ke beech ki lakeer
+        c.line([(378, 392), (398, 404)], edge, 4)
+        c.ell([184, 158, 216, 196], fill=nail)                                              # nakhun (fingertip)
         _HAND.append(c.out())
     return _HAND[0]
 
@@ -784,10 +856,20 @@ def post(img, sc, lt, hold, f):
     return cv2.subtract(img, up(r.randint(0, 5, (H // 4, W // 4)).astype(np.uint8)))
 
 
+def get_notif(ph):
+    n = ph.get("notif")
+    if n and n.get("text"):
+        return n
+    if ph.get("messages"):
+        m = ph["messages"][-1]
+        return {"title": ph.get("contact") or "Unknown", "text": m["text"]}
+    return {"title": ph.get("contact") or "Unknown", "text": "1 new message"}
+
+
 def phone_times(ph, hold):
     n = len(ph["messages"])
     if n == 0:
-        return [], 0.5
+        return ([0.7], 1.2) if ph.get("mode") == "lock" else ([], 0.5)
     first, last = 0.45, max(0.45, min(hold * 0.62, 0.45 + 1.1 * (n - 1)))
     ts = [first + (last - first) * i / max(1, n - 1) for i in range(n)]
     return ts, ts[-1] + 0.55
@@ -796,6 +878,8 @@ def phone_times(ph, hold):
 def scene_phone(sc, si, lt, hold, ctx):
     ph = sc["phone"]
     img = get_bg("phone").copy()
+    if ph["mode"] == "lock" and not ph.get("notif"):
+        ph["notif"] = get_notif(ph)
     ts, ct = phone_times(ph, hold)
     nvis = sum(1 for t in ts if lt >= t)
     pop = 4 if not ts or nvis == 0 else int(min(1.0, (lt - ts[nvis - 1]) / 0.22) * 4)
@@ -806,8 +890,16 @@ def scene_phone(sc, si, lt, hold, ctx):
     sw, sh = int(spr.shape[1] * z), int(spr.shape[0] * z)
     big = cv2.resize(spr, (sw, sh), interpolation=cv2.INTER_LINEAR)
     sx, sy = 0.47 * W + math.sin(lt * 1.1) * 7, 0.43 * H + math.sin(lt * 0.8) * 8
+    if ph["mode"] == "lock" and ts:                                                   # notification aate hi phone buzz/vibrate karta hai
+        d = lt - ts[0]
+        if 0 <= d < 0.8:
+            f = 1 - d / 0.8
+            sx += math.sin(lt * 95) * 11 * f
+            sy += math.cos(lt * 83) * 7 * f
     px, py = sx - sw / 2, sy - sh / 2
     paste(img, big, px, py)
+    if ph["mode"] == "lock":
+        return img                                                                    # lock screen par haath nahi (phone akela buzz kar raha hai)
     hs = hand_sprite()
     tap = 0.0
     for t in ts:
@@ -815,7 +907,7 @@ def scene_phone(sc, si, lt, hold, ctx):
         if 0 <= d < 0.3:
             tap = max(tap, math.sin(d / 0.3 * math.pi))
     tx, ty = px + sw * 0.62 - tap * 10, py + sh * 0.80 - tap * 12
-    paste(img, hs, tx - 96, ty - 48)
+    paste(img, hs, tx - HAND_TIP[0], ty - HAND_TIP[1])
     return img
 
 
@@ -924,9 +1016,9 @@ def create(data, out_path):
             ts, _ = phone_times(s["phone"], nf["hold"])
             for m, t in zip(s["phone"]["messages"], ts):
                 ev.append((t0 + t, "ping" if m["who"] == "them" else "click", 0.35))
-            if s.get("sfx") in ("buzz",) and ts:
+            if (s.get("sfx") in ("buzz",) or s["phone"]["mode"] == "lock") and ts:
                 ev.append((t0 + ts[0] - 0.05, "buzz", 0.9))
-        if s.get("sfx") not in (None, "none") and not (s["kind"] == "phone" and s["sfx"] == "buzz"):
+        if s.get("sfx") not in (None, "none") and not (s["kind"] == "phone" and (s["sfx"] == "buzz" or s["phone"]["mode"] == "lock")):
             ev.append((t0 + 0.05, s["sfx"], 0.8))
         if s.get("fx") in ("glitch", "flash", "shake") and s.get("sfx") in (None, "none"):
             ev.append((t0 + 0.03, "punch", 0.6))
