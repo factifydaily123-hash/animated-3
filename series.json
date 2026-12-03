@@ -1,0 +1,58 @@
+{
+ "bible": {
+  "title": "The Empty Pillow Beside You",
+  "premise": "You check your home security app in the middle of the night and see yourself sleeping peacefully in bed. A text from an unknown number warns you not to look under the mattress.",
+  "hud_label": "HOME APP",
+  "clock_start": "3:17 AM",
+  "threat": "A mimic entity that has replaced your physical body and uses the app to lure your consciousness out.",
+  "ending": "You realize the person in the bed on the screen is you, and the entity standing over you is the one holding the phone.",
+  "parts": [
+   {
+    "beat": "You wake up, open the live camera feed of your bedroom, and see yourself fast asleep under the covers.",
+    "cliff": "Your phone buzzes with a text from an unknown number: 'Stop looking at the screen.'",
+    "option_a": "Close the app",
+    "option_b": "Reply to the text",
+    "canon": "A"
+   },
+   {
+    "beat": "You close the app, but the screen turns back on by itself showing a live feed from inside your closet.",
+    "cliff": "The message thread updates: 'It is breathing too loudly. Check the closet.'",
+    "option_a": "Look at the closet",
+    "option_b": "Hide under the blankets",
+    "canon": "B"
+   },
+   {
+    "beat": "You hide under the blankets, but the screen illuminates the dark fabric with a harsh blue glow.",
+    "cliff": "A new message appears: 'I am getting out of your bed now.'",
+    "option_a": "Throw off the blanket",
+    "option_b": "Stay completely still",
+    "canon": "A"
+   },
+   {
+    "beat": "You throw off the blanket and see glowing eyes staring down at you from the ceiling while your phone drops.",
+    "cliff": "The camera feed on the floor shows your empty bed with the sheets folded neatly.",
+    "option_a": "Accept your new fate",
+    "option_b": "Scream for help",
+    "canon": "A"
+   }
+  ],
+  "hero_detail": "a faint scar across your left knuckle",
+  "tags": [
+   "homemed",
+   "nightmare",
+   "securitycamera",
+   "sleepparalysis",
+   "doppelganger",
+   "suspense",
+   "darkroom"
+  ]
+ },
+ "theme": "your baby-monitor style camera app shows your bed with someone sleeping in it",
+ "next_part": 2,
+ "recaps": [
+  "Part 1: You woke up at 3:17 AM, opened your home security app, and saw yourself fast asleep in bed."
+ ],
+ "choice": "Close the app",
+ "started": "2026-12-03",
+ "clock_add": 583
+}
