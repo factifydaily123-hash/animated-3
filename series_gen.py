@@ -61,7 +61,7 @@ def part_schema(strict=True):
     sc = {"type": "OBJECT", "properties": {
         "kind": s(enum=list(KINDS)), "narration": S(), "bg": s(enum=list(BGS)), "hero": s(enum=list(HEROES)), "expr": s(enum=list(EXPRS)),
         "eyes": s(enum=list(EYES)), "fx": s(enum=list(FX)), "sfx": s(enum=list(SFX)),
-        "phone_mode": s(enum=["messages", "lock"]), "contact": S(), "avatar": S(), "stamp": S(),
+        "phone_mode": s(enum=["messages", "lock"]), "contact": S(), "avatar": S(), "stamp": S(), "notif_title": S(), "notif_text": S(),
         "messages": {"type": "ARRAY", "items": msg}, "typing": {"type": "BOOLEAN"}, "circle": S(),
         "card_text": S(), "card_style": s(enum=["plain", "bubble"]), "poll_a": S(), "poll_b": S()},
         "required": ["kind", "narration"]}
@@ -102,7 +102,7 @@ def part_prompt(bible, part, total, recaps, choice):
     return (f"You write PART {part} of {total} of the horror Shorts series '{bible['title']}'.\n{STYLE_GUIDE}\n\nSTORY BIBLE: {json.dumps({k: bible[k] for k in bible if k != 'tags'}, ensure_ascii=False)}\n"
             f"THIS PART'S BEAT: {cur['beat']}\n{prev}{ending}\n\n"
             "SCENE RULES:\n- 12-18 scenes, total narration 170-230 words (about 60-85 seconds). EVERY scene narration must be a full sentence of 10-16 words, never just 2-5 words (except one or two short card/shock lines).\n"
-            f"- Scene kinds: phone (a phone screen: set contact, avatar=2 letters, stamp like 'Today 3:12 AM', messages[] who=them/me and text; set circle=the exact phrase from a message or the stamp to circle in red for the spooky detail; phone_mode='lock' + stamp shows a lock-screen time; typing=true shows '...'), room (a dark location: bg + hero pose + glowing eyes in the dark), card (big text on grey/black: card_text + card_style plain|bubble, e.g. a single word like 'BUT' or a quote), poll, end.\n"
+            f"- Scene kinds: phone (a phone screen: set contact, avatar=2 letters, stamp like 'Today 3:12 AM', messages[] who=them/me and text; set circle=the exact phrase from a message or the stamp to circle in red for the spooky detail; phone_mode='lock' + stamp shows a lock-screen time AND MUST include notif_title (sender/app, max 3 words) + notif_text (max 12 words) = the exact spooky notification on the lock screen that matches the story topic (never leave a lock screen without a notification); typing=true shows '...'), room (a dark location: bg + hero pose + glowing eyes in the dark), card (big text on grey/black: card_text + card_style plain|bubble, e.g. a single word like 'BUT' or a quote), poll, end.\n"
             "- Mix them: at least 4 phone scenes, 3 room scenes, 1-2 cards. Never 3 identical scene kinds in a row. Narration must be non-empty in EVERY scene and read naturally when the scenes are joined together (each scene = one spoken sentence or fragment).\n"
             "- On a phone scene the narration usually reads out or reacts to the message. Max 4 messages per scene, max 16 words per message.\n"
             "- room scenes: hero lying/sitting only with bg=bedroom; use hero=standing for hallway/kitchen/stairs/street/living/bathroom; hero=peek or closeup for tense face shots; eyes=door/under_bed/window/corner/hallway/behind puts glowing eyes there; fx=shake|flicker|glitch|flash on scares; sfx at the moment (buzz, knock, thud, heartbeat...).\n"
@@ -182,6 +182,10 @@ def clean(raw, bible, part, total, check_len=True, min_phone=3):
                 contact = _txt(r.get("contact"), 3) or "Unknown"
                 s["phone"] = {"mode": mode, "contact": contact, "avatar": av or contact[:2].upper(), "stamp": _txt(r.get("stamp"), 5) or "Today 3:12 AM",
                               "messages": msgs, "typing": bool(r.get("typing")), "circle": _txt(r.get("circle"), 5)}
+                if mode == "lock":                                                      # lock screen par story-topic wali notification
+                    nt = _txt(r.get("notif_text"), 12) or (msgs[-1]["text"] if msgs else "")
+                    if nt:
+                        s["phone"]["notif"] = {"title": _txt(r.get("notif_title"), 3) or contact, "text": nt}
         if kind == "card":
             ct = _txt(r.get("card_text"), 16)
             if not ct:
@@ -269,7 +273,7 @@ def _P(contact, av, stamp, msgs, circle="", typing=False, mode="messages"):
 
 def fallback_part():
     R = lambda n, bg, hero="standing", expr="neutral", eyes="none", fx="none", sfx="none": {"kind": "room", "narration": n, "bg": bg, "hero": hero, "expr": expr, "eyes": eyes, "fx": fx, "sfx": sfx}
-    sc = [dict(_P("", "", "Thursday, November 13", [], mode="lock"), narration="3:12 AM. You fall asleep on the couch.", sfx="none"),
+    sc = [dict(_P("Home App", "HA", "Thursday, November 13", [("them", "Motion detected: Bedroom")], mode="lock"), narration="3:12 AM. You fall asleep on the couch.", sfx="none"),
           dict(_P("Home App", "HA", "Today 3:12 AM", [("them", "Motion detected: Bedroom")], circle="Bedroom"), narration="Your phone buzzes. Motion in the bedroom.", sfx="buzz"),
           R("But you live alone.", "living", "sitting", "scared"),
           dict(_P("Home App", "HA", "Today 3:12 AM", [("them", "Motion detected: Bedroom"), ("them", "Clip ready. Tap to view.")], typing=True), narration="A video clip appears.", sfx="ping"),
