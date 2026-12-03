@@ -23,7 +23,7 @@ API_KEY = os.environ.get("GEMINI_API_KEY")
 MODELS = [m for m in [os.environ.get("GEMINI_MODEL"), "gemini-2.5-flash", "gemini-flash-latest", "gemini-2.5-flash-lite"] if m]
 STATE, OUT, HISTORY = "series.json", "script.json", "history.json"
 PART_CHOICES = [3, 4, 4, 5]                       # story kitne parts ki hogi (random)
-MIN_SEC, MAX_SEC = 55.0, 120.0                    # ek part ki lambai (anumaan)
+MIN_SEC, MAX_SEC = 38.0, 120.0                    # ek part ki lambai (anumaan)
 WPS = 2.85                                        # narrator ke alfaaz / second
 
 KINDS = ("phone", "room", "card", "poll", "end")
@@ -101,7 +101,7 @@ def part_prompt(bible, part, total, recaps, choice):
               if final else f"The LAST scene MUST be kind='poll' with poll_a='{cur['option_a']}' and poll_b='{cur['option_b']}' and narration exactly like 'Comment {cur['option_a']} or {cur['option_b']}' style (max 12 words). The scene BEFORE it is the cliffhanger beat: '{cur['cliff']}'.")
     return (f"You write PART {part} of {total} of the horror Shorts series '{bible['title']}'.\n{STYLE_GUIDE}\n\nSTORY BIBLE: {json.dumps({k: bible[k] for k in bible if k != 'tags'}, ensure_ascii=False)}\n"
             f"THIS PART'S BEAT: {cur['beat']}\n{prev}{ending}\n\n"
-            "SCENE RULES:\n- 12-18 scenes, total narration 170-230 words (about 60-85 seconds).\n"
+            "SCENE RULES:\n- 12-18 scenes, total narration 170-230 words (about 60-85 seconds). EVERY scene narration must be a full sentence of 10-16 words, never just 2-5 words (except one or two short card/shock lines).\n"
             f"- Scene kinds: phone (a phone screen: set contact, avatar=2 letters, stamp like 'Today 3:12 AM', messages[] who=them/me and text; set circle=the exact phrase from a message or the stamp to circle in red for the spooky detail; phone_mode='lock' + stamp shows a lock-screen time; typing=true shows '...'), room (a dark location: bg + hero pose + glowing eyes in the dark), card (big text on grey/black: card_text + card_style plain|bubble, e.g. a single word like 'BUT' or a quote), poll, end.\n"
             "- Mix them: at least 4 phone scenes, 3 room scenes, 1-2 cards. Never 3 identical scene kinds in a row. Narration must be non-empty in EVERY scene and read naturally when the scenes are joined together (each scene = one spoken sentence or fragment).\n"
             "- On a phone scene the narration usually reads out or reacts to the message. Max 4 messages per scene, max 16 words per message.\n"
@@ -158,7 +158,7 @@ def est_sec(sc):
     return len(sc["narration"].split()) / WPS + 0.55
 
 
-def clean(raw, bible, part, total, check_len=True):
+def clean(raw, bible, part, total, check_len=True, min_phone=3):
     final = part == total
     cur = bible["parts"][part - 1]
     out = []
@@ -176,11 +176,11 @@ def clean(raw, bible, part, total, check_len=True):
             msgs = [{"who": "me" if str(m.get("who")).lower() == "me" else "them", "text": _txt(m.get("text"), 16)} for m in (r.get("messages") or []) if _txt(m.get("text"), 16)][:4]
             mode = "lock" if str(r.get("phone_mode")).lower() == "lock" else "messages"
             if mode == "messages" and not msgs:
-                kind = s["kind"] = "room"
-            else:
+                mode = "lock"
+            if True:
                 av = re.sub(r"[^A-Za-z0-9\u2665]", "", str(r.get("avatar") or ""))[:2].upper()
                 contact = _txt(r.get("contact"), 3) or "Unknown"
-                s["phone"] = {"mode": mode, "contact": contact, "avatar": av or contact[:2].upper(), "stamp": _txt(r.get("stamp"), 5),
+                s["phone"] = {"mode": mode, "contact": contact, "avatar": av or contact[:2].upper(), "stamp": _txt(r.get("stamp"), 5) or "Today 3:12 AM",
                               "messages": msgs, "typing": bool(r.get("typing")), "circle": _txt(r.get("circle"), 5)}
         if kind == "card":
             ct = _txt(r.get("card_text"), 16)
@@ -209,11 +209,13 @@ def clean(raw, bible, part, total, check_len=True):
         last.update(bg=out[-2]["bg"] if out[-2]["bg"] != "dark" else "bedroom", hero="none")
     if out[0]["kind"] in ("card",):
         out[0]["kind"] = "room"
-    if sum(1 for s in out if s["kind"] == "phone") < 3:
-        raise ValueError("kam se kam 3 phone scenes chahiye")
+    nph = sum(1 for s in out if s["kind"] == "phone")
+    if nph < min_phone:
+        raise ValueError(f"only {nph} phone scenes, need at least {min_phone}; make more scenes kind='phone' with messages")
     tot = sum(est_sec(s) for s in out)
     if check_len and not MIN_SEC <= tot <= MAX_SEC:
-        raise ValueError(f"lambai ~{tot:.0f}s ({MIN_SEC:.0f}-{MAX_SEC:.0f} chahiye)")
+        words = sum(len(s["narration"].split()) for s in out)
+        raise ValueError(f"narration too {'short' if tot < MIN_SEC else 'long'}: {words} words in {len(out)} scenes (~{tot:.0f}s). Need total narration 170-230 words, 12-18 scenes, about 12-15 words per scene")
     return out
 
 
@@ -325,6 +327,12 @@ def generate():
                 err = str(e)
                 print(f"part attempt {attempt + 1} failed: {err}")
                 time.sleep(3)
+        if not scenes and raw:
+            try:                                  # aakhri koshish: narm rules (kam phone scenes, koi bhi lambai) - part miss hone se behtar
+                scenes = clean(raw, bible, part, total, check_len=False, min_phone=1)
+                print("WARNING: relaxed rules se part accept kiya")
+            except Exception as e:
+                print(f"relaxed bhi fail: {e}")
     if not scenes:
         if not os.environ.get("ALLOW_FALLBACK"):
             sys.exit("ERROR: Gemini se part nahi mila (key/quota dekho). Kuch upload nahi hua; state wahi hai, agli run mein wahi part dobara banega.")
