@@ -1,4 +1,4 @@
-name: Daily Suspense Story Short
+name: Daily Series Part (3AM text-horror)
 
 on:
   schedule:
@@ -27,7 +27,7 @@ concurrency:                 # do runs ek saath na chalein (history.json push co
   cancel-in-progress: false
 
 env:
-  STORY_STYLE: suspense          # suspense = "You come home and..." story + HUD board; purana explainer chahiye to: parable
+  MAX_VIDEO_SEC: "175"            # series part ~60-100 sec ka hota hai (Shorts 3 min tak chalte hain); quality gate ki hadd
   DO_UPLOAD: ${{ (github.event_name == 'workflow_dispatch' && inputs.upload == false) && 'false' || 'true' }}
 
 jobs:
@@ -95,21 +95,20 @@ jobs:
           path: ~/.cache/huggingface
           key: hf-kokoro-82m-v1
 
-      - name: Generate suspense story scene JSON (Gemini)
+      - name: Generate today's PART (Gemini) - nayi story ya chalti story ka agla part
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python story_gen.py
+        run: python series_gen.py
 
-      - name: Show generated story (check karo office to nahi)
+      - name: Show generated part (check karo)
         run: |
           python - <<'PY'
           import json
           d = json.load(open("script.json", encoding="utf-8"))
-          print("TOPIC:", d.get("topic"))
           print("TITLE:", d.get("title"))
-          print("FACT :", d.get("fact"))
+          print("RECAP:", d["series"]["recap"], "| next choice:", d["series"]["choice_next"])
           for i, s in enumerate(d["scenes"], 1):
-              print(i, s.get("place"), "|", s.get("camera_move"), "|", s.get("narration", ""), "|", s.get("hud", ""), "|", " / ".join(f'{c["name"]}: {c["line"]}' for c in s["characters"]))
+              print(i, s["kind"], s.get("bg", ""), s.get("hero", ""), "|", s["narration"])
           PY
 
       - name: Render video (45 min se kam)
@@ -122,7 +121,7 @@ jobs:
           HF_HUB_DISABLE_TELEMETRY: "1"
         run: |
           fc-cache -f
-          python render_story.py
+          python render_series.py
 
       - name: Upload to YouTube
         if: env.DO_UPLOAD == 'true'
@@ -151,9 +150,10 @@ jobs:
       - name: Save topic history
         if: env.DO_UPLOAD == 'true'
         run: |
+          python series_gen.py commit      # upload kamyab hua -> series.json mein agla part (fail par ye step chalta hi nahi)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add history.json
+          git add history.json series.json
           git diff --cached --quiet || git commit -m "update topic history"
           # --autostash: render ki banayi baaki badli hui files pull ke dauran side par rakh deta hai
           git pull --rebase --autostash
