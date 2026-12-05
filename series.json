@@ -48,12 +48,13 @@
   ]
  },
  "theme": "your baby-monitor style camera app shows your bed with someone sleeping in it",
- "next_part": 3,
+ "next_part": 4,
  "recaps": [
   "Part 1: You woke up at 3:17 AM, opened your home security app, and saw yourself fast asleep in bed.",
-  "Part 2: After closing the app, a new closet feed opened and warned you that something beside you breathes too loudly."
+  "Part 2: After closing the app, a new closet feed opened and warned you that something beside you breathes too loudly.",
+  "Part 3: You hid under your blankets, but your phone screen glowed blue and warned you that it was leaving your bed."
  ],
- "choice": "Hide under the blankets",
+ "choice": "Throw off the blanket",
  "started": "2026-12-03",
- "clock_add": 1204
+ "clock_add": 1791
 }
