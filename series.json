@@ -48,11 +48,12 @@
   ]
  },
  "theme": "your phone's 'Find My' shows a device moving inside your own walls",
- "next_part": 2,
+ "next_part": 3,
  "recaps": [
-  "Part 1: You woke up at 3:22 AM to find an unknown tracker moving through your bedroom wall."
+  "Part 1: You woke up at 3:22 AM to find an unknown tracker moving through your bedroom wall.",
+  "Part 2: You peeled back the wallpaper to reveal concrete, and your phone showed the mysterious tracker had crossed into your mattress."
  ],
- "choice": "Peel back the paper",
+ "choice": "Drop the phone",
  "started": "2026-12-07",
- "clock_add": 591
+ "clock_add": 1174
 }
