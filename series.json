@@ -1,61 +1,66 @@
 {
  "bible": {
-  "title": "The Device Behind The Drywall",
-  "premise": "You wake up to your phone's tracking app showing a rogue device moving slowly through your apartment walls. As you message the unknown device, you realize it knows your exact location inside the dark room.",
-  "hud_label": "FIND MY",
-  "clock_start": "3:22 AM",
-  "threat": "A former tenant trapped inside the cavity between apartments who mimics your digital footprint.",
-  "ending": "You finally turn off your phone, only to hear the ping sound right beside your ear from inside the pillow.",
+  "title": "The Family Chat Notification",
+  "premise": "Your family group chat suddenly adds an unknown contact named Home who knows private details about your childhood bedroom. As the messages escalate, you realize the person texting from inside your house is not your family at all.",
+  "hud_label": "FAMILY CHAT",
+  "clock_start": "3:14 AM",
+  "threat": "An imitation entity that mimics your family members to lure you out of your locked bedroom and replace you.",
+  "ending": "You open the door to escape, but the person standing in the hallway is already wearing your face.",
   "parts": [
    {
-    "beat": "You check your tracking app and see a glowing dot labeled 'Unknown Tracker' creeping along the east wall of your bedroom.",
-    "cliff": "A text pops up on your screen from the tracker: 'I am behind the loose wallpaper.'",
-    "option_a": "Peel back the paper",
-    "option_b": "Send a warning message",
+    "beat": "Your phone lights up at 3:14 AM with a group chat notification from Home asking if you are awake.",
+    "cliff": "Mom messages to stay in bed, but Home sends a photo of the inside of your closet.",
+    "option_a": "Reply to the group chat",
+    "option_b": "Lock your phone screen",
     "canon": "A"
    },
    {
-    "beat": "You peel back the wallpaper to reveal smooth concrete, but your phone shows the dot has now crossed directly into your mattress.",
-    "cliff": "Your phone buzzes with a photo of the back of your own head sitting in the dark.",
-    "option_a": "Turn around immediately",
-    "option_b": "Drop the phone",
+    "beat": "Dad chimes in on the chat telling you to ignore Home, but Dad's typing indicator shows he is standing right outside your door.",
+    "cliff": "The handle of your bedroom door begins to slowly turn downward.",
+    "option_a": "Hide under the heavy quilt",
+    "option_b": "Push the dresser against the door",
     "canon": "B"
    },
    {
-    "beat": "You drop the phone on the floor, and the screen lights up with a new battery warning as the signal strength hits 100 percent.",
-    "cliff": "The tracking dot stops moving and merges directly with your own profile icon.",
-    "option_a": "Shut down the phone",
-    "option_b": "Uninstall the app",
+    "beat": "Home sends a message stating it has found your favorite childhood toy sitting on your desk.",
+    "cliff": "Your phone receives a video of your sleeping face filmed from the corner of your own room.",
+    "option_a": "Turn on the flashlight",
+    "option_b": "Keep the room pitch black",
     "canon": "A"
    },
    {
-    "beat": "You power down the device into complete blackness, realizing too late that it was the only thing keeping the other side locked out.",
-    "cliff": "A cold hand taps your shoulder from the dark.",
-    "option_a": "Accept your fate",
-    "option_b": "Scream for help",
+    "beat": "The flashlight reveals long pale fingers resting on the edge of your mattress right beside you.",
+    "cliff": "The group chat admins remove Mom and Dad, leaving only you and Home in the chat.",
+    "option_a": "Jump out of bed",
+    "option_b": "Crawl under the bed",
     "canon": "A"
+   },
+   {
+    "beat": "You sprint for the bedroom door and burst into the hallway, leaving your phone behind on the fitted sheet.",
+    "cliff": "Your reflection in the hallway mirror smiles while you stand completely still.",
+    "option_a": "Accept your new reflection",
+    "option_b": "Run down the dark stairs",
+    "canon": "B"
    }
   ],
-  "hero_detail": "red pajama top with three missing buttons",
+  "hero_detail": "a small scar on your left thumb",
   "tags": [
    "horror",
    "suspense",
-   "tracking",
-   "walls",
-   "phone",
-   "nighttime",
-   "thriller"
+   "texting",
+   "family",
+   "doppelganger",
+   "nightmare",
+   "thriller",
+   "phone"
   ]
  },
- "theme": "your phone's 'Find My' shows a device moving inside your own walls",
- "next_part": 5,
+ "theme": "a group chat of your family adds a member called 'Home'",
+ "next_part": 2,
  "recaps": [
-  "Part 1: You woke up at 3:22 AM to find an unknown tracker moving through your bedroom wall.",
-  "Part 2: You peeled back the wallpaper to reveal concrete, and your phone showed the mysterious tracker had crossed into your mattress.",
-  "Part 3: You dropped your glowing phone after seeing a photo of the back of your head.",
-  "Part 4: You powered down your phone in the darkness, only to realize too late that it was holding something back."
+  "Part 1: You woke up at 3:14 AM to a mysterious group chat notification from Home asking if you were awake."
  ],
- "choice": "Accept your fate",
- "started": "2026-12-07",
- "clock_add": 2343
+ "choice": "Reply to the group chat",
+ "started": "2026-12-12",
+ "clock_add": 603
 }
