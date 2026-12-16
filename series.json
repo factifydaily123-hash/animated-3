@@ -56,14 +56,15 @@
   ]
  },
  "theme": "a group chat of your family adds a member called 'Home'",
- "next_part": 5,
+ "next_part": 6,
  "recaps": [
   "Part 1: You woke up at 3:14 AM to a mysterious group chat notification from Home asking if you were awake.",
   "Part 2: Dad chimed into the group chat to warn you about Home, but his typing indicator proved he was standing right outside your locked bedroom door.",
   "Part 3: You hear breathing in your room after Home sends a chilling video from the corner.",
-  "Part 4: You turned on your flashlight and discovered long pale fingers resting right on the edge of your mattress beside you."
+  "Part 4: You turned on your flashlight and discovered long pale fingers resting right on the edge of your mattress beside you.",
+  "Part 5: You sprinted into the dark hallway, but your reflection in the mirror smiled while you stood completely still."
  ],
- "choice": "Jump out of bed",
+ "choice": "Run down the dark stairs",
  "started": "2026-12-12",
- "clock_add": 2429
+ "clock_add": 3008
 }
