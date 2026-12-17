@@ -1,70 +1,65 @@
 {
  "bible": {
-  "title": "The Family Chat Notification",
-  "premise": "Your family group chat suddenly adds an unknown contact named Home who knows private details about your childhood bedroom. As the messages escalate, you realize the person texting from inside your house is not your family at all.",
-  "hud_label": "FAMILY CHAT",
-  "clock_start": "3:14 AM",
-  "threat": "An imitation entity that mimics your family members to lure you out of your locked bedroom and replace you.",
-  "ending": "You open the door to escape, but the person standing in the hallway is already wearing your face.",
+  "title": "Delivered While You Slept",
+  "premise": "A late-night food delivery notification claims your order was left directly inside your locked hallway. As you investigate, the delivery app messages reveal an intruder who has already moved past your front door.",
+  "hud_label": "QUICKBITE APP",
+  "clock_start": "3:24 AM",
+  "threat": "An imitation entity that gains entry to your home by exploiting digital delivery confirmations and mimicking your own recent digital footprint.",
+  "ending": "You successfully lock the bedroom door, but your phone pings to announce your final order has been delivered inside your wardrobe.",
   "parts": [
    {
-    "beat": "Your phone lights up at 3:14 AM with a group chat notification from Home asking if you are awake.",
-    "cliff": "Mom messages to stay in bed, but Home sends a photo of the inside of your closet.",
-    "option_a": "Reply to the group chat",
-    "option_b": "Lock your phone screen",
+    "beat": "You wake to a phone notification stating your midnight dumplings were left in your downstairs hallway.",
+    "cliff": "The tracking map shows the courier is currently standing stationary inside your kitchen.",
+    "option_a": "Check the kitchen camera",
+    "option_b": "Lock your bedroom door",
     "canon": "A"
    },
    {
-    "beat": "Dad chimes in on the chat telling you to ignore Home, but Dad's typing indicator shows he is standing right outside your door.",
-    "cliff": "The handle of your bedroom door begins to slowly turn downward.",
-    "option_a": "Hide under the heavy quilt",
-    "option_b": "Push the dresser against the door",
+    "beat": "You open the camera feed and see a pale figure wearing your spare jacket standing by the fridge.",
+    "cliff": "The courier app chat bubbles begin typing a new message from right downstairs.",
+    "option_a": "Reply in the app chat",
+    "option_b": "Turn off your phone screen",
+    "canon": "A"
+   },
+   {
+    "beat": "You type 'Who are you?' and the app replies instantly: 'I am wearing your gray hoodie with the paint stain.'",
+    "cliff": "Heavy footsteps begin climbing the stairs, stopping right outside your bedroom threshold.",
+    "option_a": "Hide under the bed",
+    "option_b": "Open the bedroom door",
+    "canon": "A"
+   },
+   {
+    "beat": "You hide under the bed as a pair of bare feet steps into your dark room and pauses by the mattress.",
+    "cliff": "Your phone buzzes loudly on the floor beside your face with a photo of you hiding right now.",
+    "option_a": "Grab the phone to silence it",
+    "option_b": "Squeeze your eyes shut and stay.",
     "canon": "B"
    },
    {
-    "beat": "Home sends a message stating it has found your favorite childhood toy sitting on your desk.",
-    "cliff": "Your phone receives a video of your sleeping face filmed from the corner of your own room.",
-    "option_a": "Turn on the flashlight",
-    "option_b": "Keep the room pitch black",
+    "beat": "You stay completely still as the feet walk away, but the delivery app chimes to announce your final order has arrived.",
+    "cliff": "The app says your second delivery has been successfully dropped off inside your closed wardrobe.",
+    "option_a": "Open the wardrobe doors",
+    "option_b": "Drop the phone and run",
     "canon": "A"
-   },
-   {
-    "beat": "The flashlight reveals long pale fingers resting on the edge of your mattress right beside you.",
-    "cliff": "The group chat admins remove Mom and Dad, leaving only you and Home in the chat.",
-    "option_a": "Jump out of bed",
-    "option_b": "Crawl under the bed",
-    "canon": "A"
-   },
-   {
-    "beat": "You sprint for the bedroom door and burst into the hallway, leaving your phone behind on the fitted sheet.",
-    "cliff": "Your reflection in the hallway mirror smiles while you stand completely still.",
-    "option_a": "Accept your new reflection",
-    "option_b": "Run down the dark stairs",
-    "canon": "B"
    }
   ],
-  "hero_detail": "a small scar on your left thumb",
+  "hero_detail": "gray hoodie with a paint stain on the pocket",
   "tags": [
-   "horror",
+   "delivery",
+   "intruder",
+   "app",
    "suspense",
-   "texting",
-   "family",
-   "doppelganger",
-   "nightmare",
-   "thriller",
-   "phone"
+   "night",
+   "phone",
+   "horror"
   ]
  },
- "theme": "a group chat of your family adds a member called 'Home'",
- "next_part": 6,
+ "theme": "a delivery app notification says your order was left INSIDE your house",
+ "next_part": 2,
  "recaps": [
-  "Part 1: You woke up at 3:14 AM to a mysterious group chat notification from Home asking if you were awake.",
-  "Part 2: Dad chimed into the group chat to warn you about Home, but his typing indicator proved he was standing right outside your locked bedroom door.",
-  "Part 3: You hear breathing in your room after Home sends a chilling video from the corner.",
-  "Part 4: You turned on your flashlight and discovered long pale fingers resting right on the edge of your mattress beside you.",
-  "Part 5: You sprinted into the dark hallway, but your reflection in the mirror smiled while you stood completely still."
+  "Part 1: You woke to a food delivery notification claiming your midnight dumplings were left in your downstairs hallway."
  ],
- "choice": "Run down the dark stairs",
- "started": "2026-12-12",
- "clock_add": 3008
+ "choice": "Check the kitchen camera",
+ "started": "2026-12-17",
+ "clock_add": 611
 }
