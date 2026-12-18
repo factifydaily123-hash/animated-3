@@ -55,11 +55,12 @@
   ]
  },
  "theme": "a delivery app notification says your order was left INSIDE your house",
- "next_part": 2,
+ "next_part": 3,
  "recaps": [
-  "Part 1: You woke to a food delivery notification claiming your midnight dumplings were left in your downstairs hallway."
+  "Part 1: You woke to a food delivery notification claiming your midnight dumplings were left in your downstairs hallway.",
+  "Part 2: You checked the kitchen camera and spotted a pale figure standing by the fridge wearing your spare jacket."
  ],
- "choice": "Check the kitchen camera",
+ "choice": "Reply in the app chat",
  "started": "2026-12-17",
- "clock_add": 611
+ "clock_add": 1191
 }
