@@ -55,13 +55,14 @@
   ]
  },
  "theme": "a delivery app notification says your order was left INSIDE your house",
- "next_part": 4,
+ "next_part": 5,
  "recaps": [
   "Part 1: You woke to a food delivery notification claiming your midnight dumplings were left in your downstairs hallway.",
   "Part 2: You checked the kitchen camera and spotted a pale figure standing by the fridge wearing your spare jacket.",
-  "Part 3: You replied to the app chat, learning the intruder was wearing your gray hoodie, right before heavy footsteps approached your bedroom door."
+  "Part 3: You replied to the app chat, learning the intruder was wearing your gray hoodie, right before heavy footsteps approached your bedroom door.",
+  "Part 4: You hid beneath your bed as bare feet stepped into your room, pausing right beside your mattress."
  ],
- "choice": "Hide under the bed",
+ "choice": "Squeeze your eyes shut and stay.",
  "started": "2026-12-17",
- "clock_add": 1790
+ "clock_add": 2369
 }
