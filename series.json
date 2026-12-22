@@ -1,69 +1,58 @@
 {
  "bible": {
-  "title": "Delivered While You Slept",
-  "premise": "A late-night food delivery notification claims your order was left directly inside your locked hallway. As you investigate, the delivery app messages reveal an intruder who has already moved past your front door.",
-  "hud_label": "QUICKBITE APP",
-  "clock_start": "3:24 AM",
-  "threat": "An imitation entity that gains entry to your home by exploiting digital delivery confirmations and mimicking your own recent digital footprint.",
-  "ending": "You successfully lock the bedroom door, but your phone pings to announce your final order has been delivered inside your wardrobe.",
+  "title": "The Waving Figure Upstairs",
+  "premise": "A strange text message from a neighbor claims you are waving from a window in your house that has no room behind it. As you investigate, the texts grow more specific about your exact movements and what is standing beside you.",
+  "hud_label": "UNKNOWN NUMBER",
+  "clock_start": "2:47 AM",
+  "threat": "An exact replica of you living in a non-existent architectural space between the walls, trying to trade places.",
+  "ending": "You reply to the final text, only to receive a message from your own phone sitting on the nightstand while you stand trapped behind the glass.",
   "parts": [
    {
-    "beat": "You wake to a phone notification stating your midnight dumplings were left in your downstairs hallway.",
-    "cliff": "The tracking map shows the courier is currently standing stationary inside your kitchen.",
-    "option_a": "Check the kitchen camera",
-    "option_b": "Lock your bedroom door",
+    "beat": "You wake up to a buzz. A text warns you to stop waving from the attic window.",
+    "cliff": "You live in a single-story house with no attic.",
+    "option_a": "Check the hallway ceiling hatch",
+    "option_b": "Reply that it is a prank",
     "canon": "A"
    },
    {
-    "beat": "You open the camera feed and see a pale figure wearing your spare jacket standing by the fridge.",
-    "cliff": "The courier app chat bubbles begin typing a new message from right downstairs.",
-    "option_a": "Reply in the app chat",
-    "option_b": "Turn off your phone screen",
+    "beat": "You pull down the attic stairs. The phone buzzes again saying you just smiled.",
+    "cliff": "Footsteps begin pacing in the dark space right above your head.",
+    "option_a": "Turn on your flashlight and climb.",
+    "option_b": "Lock the hatch with a broom",
     "canon": "A"
    },
    {
-    "beat": "You type 'Who are you?' and the app replies instantly: 'I am wearing your gray hoodie with the paint stain.'",
-    "cliff": "Heavy footsteps begin climbing the stairs, stopping right outside your bedroom threshold.",
-    "option_a": "Hide under the bed",
-    "option_b": "Open the bedroom door",
+    "beat": "You climb into the dust. Your phone screen lights up with a description of the gray shirt you are wearing.",
+    "cliff": "A pale face identical to yours peers out from behind a wooden beam.",
+    "option_a": "Run back down the ladder",
+    "option_b": "Ask who is there",
     "canon": "A"
    },
    {
-    "beat": "You hide under the bed as a pair of bare feet steps into your dark room and pauses by the mattress.",
-    "cliff": "Your phone buzzes loudly on the floor beside your face with a photo of you hiding right now.",
-    "option_a": "Grab the phone to silence it",
-    "option_b": "Squeeze your eyes shut and stay.",
+    "beat": "You rush down and slam the hatch. Your phone receives a final photo taken from inside the room, looking down at you.",
+    "cliff": "The phone screen displays the final choice of your fate.",
+    "option_a": "Open the front door and flee",
+    "option_b": "Look up at the ceiling mirror",
     "canon": "B"
-   },
-   {
-    "beat": "You stay completely still as the feet walk away, but the delivery app chimes to announce your final order has arrived.",
-    "cliff": "The app says your second delivery has been successfully dropped off inside your closed wardrobe.",
-    "option_a": "Open the wardrobe doors",
-    "option_b": "Drop the phone and run",
-    "canon": "A"
    }
   ],
-  "hero_detail": "gray hoodie with a paint stain on the pocket",
+  "hero_detail": "faded blue pajama pants with a small grease stain on the pocket",
   "tags": [
-   "delivery",
-   "intruder",
-   "app",
+   "horror",
    "suspense",
-   "night",
-   "phone",
-   "horror"
+   "textmessage",
+   "doppelganger",
+   "paranoid",
+   "claustrophobic",
+   "nighttime"
   ]
  },
- "theme": "a delivery app notification says your order was left INSIDE your house",
- "next_part": 6,
+ "theme": "a neighbour texts 'stop waving at me from the attic' - you have no attic",
+ "next_part": 2,
  "recaps": [
-  "Part 1: You woke to a food delivery notification claiming your midnight dumplings were left in your downstairs hallway.",
-  "Part 2: You checked the kitchen camera and spotted a pale figure standing by the fridge wearing your spare jacket.",
-  "Part 3: You replied to the app chat, learning the intruder was wearing your gray hoodie, right before heavy footsteps approached your bedroom door.",
-  "Part 4: You hid beneath your bed as bare feet stepped into your room, pausing right beside your mattress.",
-  "Part 5: You remained hidden under the bed while footsteps walked away, only to receive a final delivery alert from your wardrobe."
+  "Part 1: You wake up at 2:47 AM to a strange text warning you to stop waving from your non-existent attic window."
  ],
- "choice": "Open the wardrobe doors",
- "started": "2026-12-17",
- "clock_add": 2955
+ "choice": "Check the hallway ceiling hatch",
+ "started": "2026-12-22",
+ "clock_add": 600
 }
