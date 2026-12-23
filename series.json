@@ -48,11 +48,12 @@
   ]
  },
  "theme": "a neighbour texts 'stop waving at me from the attic' - you have no attic",
- "next_part": 2,
+ "next_part": 3,
  "recaps": [
-  "Part 1: You wake up at 2:47 AM to a strange text warning you to stop waving from your non-existent attic window."
+  "Part 1: You wake up at 2:47 AM to a strange text warning you to stop waving from your non-existent attic window.",
+  "Part 2: You pulled down the hallway ceiling hatch, and heavy footsteps began pacing in the dark attic directly above your head."
  ],
- "choice": "Check the hallway ceiling hatch",
+ "choice": "Turn on your flashlight and climb.",
  "started": "2026-12-22",
- "clock_add": 600
+ "clock_add": 1172
 }
