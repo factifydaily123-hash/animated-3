@@ -1,61 +1,65 @@
 {
  "bible": {
-  "title": "The Waving Figure Upstairs",
-  "premise": "A strange text message from a neighbor claims you are waving from a window in your house that has no room behind it. As you investigate, the texts grow more specific about your exact movements and what is standing beside you.",
-  "hud_label": "UNKNOWN NUMBER",
-  "clock_start": "2:47 AM",
-  "threat": "An exact replica of you living in a non-existent architectural space between the walls, trying to trade places.",
-  "ending": "You reply to the final text, only to receive a message from your own phone sitting on the nightstand while you stand trapped behind the glass.",
+  "title": "The Number In Your Hand",
+  "premise": "Your phone buzzes at midnight with text messages sent from your own phone number, outlining survival rules for the night. As you follow the instructions, you realize the sender knows details about your room that no camera could possibly see.",
+  "hud_label": "FROM: YOU",
+  "clock_start": "3:03 AM",
+  "threat": "An entity that has copied your digital identity and is trying to trick you into opening the front door by impersonating your future self.",
+  "ending": "You reply to your own number asking who is really there, and the final text arrives not from the screen, but whispered directly into your ear from the darkness behind your bed.",
   "parts": [
    {
-    "beat": "You wake up to a buzz. A text warns you to stop waving from the attic window.",
-    "cliff": "You live in a single-story house with no attic.",
-    "option_a": "Check the hallway ceiling hatch",
-    "option_b": "Reply that it is a prank",
-    "canon": "A"
-   },
-   {
-    "beat": "You pull down the attic stairs. The phone buzzes again saying you just smiled.",
-    "cliff": "Footsteps begin pacing in the dark space right above your head.",
-    "option_a": "Turn on your flashlight and climb.",
-    "option_b": "Lock the hatch with a broom",
-    "canon": "A"
-   },
-   {
-    "beat": "You climb into the dust. Your phone screen lights up with a description of the gray shirt you are wearing.",
-    "cliff": "A pale face identical to yours peers out from behind a wooden beam.",
-    "option_a": "Run back down the ladder",
-    "option_b": "Ask who is there",
-    "canon": "A"
-   },
-   {
-    "beat": "You rush down and slam the hatch. Your phone receives a final photo taken from inside the room, looking down at you.",
-    "cliff": "The phone screen displays the final choice of your fate.",
-    "option_a": "Open the front door and flee",
-    "option_b": "Look up at the ceiling mirror",
+    "beat": "You wake up to a buzzing phone and see a text from your exact number saying do not look in the mirror.",
+    "cliff": "Your bathroom light flickers on by itself.",
+    "option_a": "Check the bathroom",
+    "option_b": "Stay in bed",
     "canon": "B"
+   },
+   {
+    "beat": "Another text arrives telling you to lock your bedroom door immediately because something is walking up the stairs.",
+    "cliff": "Heavy footsteps stop right outside your door.",
+    "option_a": "Hide in the closet",
+    "option_b": "Call the police",
+    "canon": "A"
+   },
+   {
+    "beat": "From inside the closet, your phone receives a photo of the back of your head taken right now.",
+    "cliff": "The bedroom door handle starts to slowly turn.",
+    "option_a": "Break the closet window",
+    "option_b": "Stay completely silent",
+    "canon": "B"
+   },
+   {
+    "beat": "The texts stop for a minute, then a single message reads that you have five seconds to choose which version of you gets to survive.",
+    "cliff": "The closet door is slowly pulled open from the outside.",
+    "option_a": "Step into the room",
+    "option_b": "Close your eyes",
+    "canon": "A"
+   },
+   {
+    "beat": "You step out into the empty bedroom and your phone screen goes black as a cold hand grabs your shoulder.",
+    "cliff": "The final message appears on the dark screen saying thanks for letting me in.",
+    "option_a": "Turn around quickly",
+    "option_b": "Drop the phone",
+    "canon": "A"
    }
   ],
-  "hero_detail": "faded blue pajama pants with a small grease stain on the pocket",
+  "hero_detail": "a silver wedding ring worn on your right thumb",
   "tags": [
-   "horror",
+   "horrorshorts",
    "suspense",
-   "textmessage",
-   "doppelganger",
-   "paranoid",
-   "claustrophobic",
-   "nighttime"
+   "phonethriller",
+   "dread",
+   "nightmare",
+   "mystery",
+   "twistiplot"
   ]
  },
- "theme": "a neighbour texts 'stop waving at me from the attic' - you have no attic",
- "next_part": 5,
+ "theme": "your own phone number texts you at 3 AM with rules you must obey",
+ "next_part": 2,
  "recaps": [
-  "Part 1: You wake up at 2:47 AM to a strange text warning you to stop waving from your non-existent attic window.",
-  "Part 2: You pulled down the hallway ceiling hatch, and heavy footsteps began pacing in the dark attic directly above your head.",
-  "Part 3: You climbed into the dark attic dust and received a terrifying text describing your exact clothing.",
-  "Part 4: You slammed the attic hatch shut, but your phone received a final photo taken from inside."
+  "Part 1: You wake up at 3:03 AM to your phone buzzing with a text from your own number warning you not to look in the mirror."
  ],
- "choice": "Look up at the ceiling mirror",
- "started": "2026-12-22",
- "clock_add": 2325
+ "choice": "Stay in bed",
+ "started": "2026-12-26",
+ "clock_add": 604
 }
