@@ -55,12 +55,13 @@
   ]
  },
  "theme": "your own phone number texts you at 3 AM with rules you must obey",
- "next_part": 3,
+ "next_part": 4,
  "recaps": [
   "Part 1: You wake up at 3:03 AM to your phone buzzing with a text from your own number warning you not to look in the mirror.",
-  "Part 2: You received a warning text from your own number about something walking up the stairs and locked your door."
+  "Part 2: You received a warning text from your own number about something walking up the stairs and locked your door.",
+  "Part 3: You hid in the closet from the entity outside, receiving a terrifying photo of the back of your head."
  ],
- "choice": "Hide in the closet",
+ "choice": "Stay completely silent",
  "started": "2026-12-26",
- "clock_add": 1198
+ "clock_add": 1776
 }
