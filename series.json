@@ -1,69 +1,57 @@
 {
  "bible": {
-  "title": "The Number In Your Hand",
-  "premise": "Your phone buzzes at midnight with text messages sent from your own phone number, outlining survival rules for the night. As you follow the instructions, you realize the sender knows details about your room that no camera could possibly see.",
-  "hud_label": "FROM: YOU",
-  "clock_start": "3:03 AM",
-  "threat": "An entity that has copied your digital identity and is trying to trick you into opening the front door by impersonating your future self.",
-  "ending": "You reply to your own number asking who is really there, and the final text arrives not from the screen, but whispered directly into your ear from the darkness behind your bed.",
+  "title": "The Empty Bed Cam",
+  "premise": "Your phone displays a live home security feed of your bedroom while you are trying to sleep. You watch in horror as someone slowly pulls the blankets over the sleeping figure in your bed.",
+  "hud_label": "CAM 02 BEDROOM",
+  "clock_start": "2:45 AM",
+  "threat": "A mimic entity from the camera hardware that replaces your physical body one frame at a time.",
+  "ending": "You realize the person in the bed on the camera is you, and the entity is now holding the phone looking down at you.",
   "parts": [
    {
-    "beat": "You wake up to a buzzing phone and see a text from your exact number saying do not look in the mirror.",
-    "cliff": "Your bathroom light flickers on by itself.",
-    "option_a": "Check the bathroom",
-    "option_b": "Stay in bed",
-    "canon": "B"
-   },
-   {
-    "beat": "Another text arrives telling you to lock your bedroom door immediately because something is walking up the stairs.",
-    "cliff": "Heavy footsteps stop right outside your door.",
-    "option_a": "Hide in the closet",
-    "option_b": "Call the police",
+    "beat": "You wake up and check the nursery cam app on your phone, seeing your own bed.",
+    "cliff": "The feed shows a heavy arm draping over your sleeping legs.",
+    "option_a": "Wake up your partner",
+    "option_b": "Check the room door",
     "canon": "A"
    },
    {
-    "beat": "From inside the closet, your phone receives a photo of the back of your head taken right now.",
-    "cliff": "The bedroom door handle starts to slowly turn.",
-    "option_a": "Break the closet window",
-    "option_b": "Stay completely silent",
-    "canon": "B"
-   },
-   {
-    "beat": "The texts stop for a minute, then a single message reads that you have five seconds to choose which version of you gets to survive.",
-    "cliff": "The closet door is slowly pulled open from the outside.",
-    "option_a": "Step into the room",
-    "option_b": "Close your eyes",
-    "canon": "A"
-   },
-   {
-    "beat": "You step out into the empty bedroom and your phone screen goes black as a cold hand grabs your shoulder.",
-    "cliff": "The final message appears on the dark screen saying thanks for letting me in.",
-    "option_a": "Turn around quickly",
+    "beat": "You nudge your partner beside you, but they are unnaturally cold and completely unresponsive.",
+    "cliff": "Your phone screen refreshes and the bed is suddenly completely empty.",
+    "option_a": "Look under the bed",
     "option_b": "Drop the phone",
+    "canon": "B"
+   },
+   {
+    "beat": "You drop the phone on the floor. The glowing screen shows a live feed of the ceiling looking down at you.",
+    "cliff": "Two white eyes blink from the top corner of the camera frame.",
+    "option_a": "Run to the hallway",
+    "option_b": "Hide under the covers",
+    "canon": "A"
+   },
+   {
+    "beat": "You burst out into the dark hallway, but your phone keeps buzzing relentlessly in your hand.",
+    "cliff": "The final notification reads: Look up at your own ceiling.",
+    "option_a": "Look up at the ceiling",
+    "option_b": "Throw the phone away",
     "canon": "A"
    }
   ],
-  "hero_detail": "a silver wedding ring worn on your right thumb",
+  "hero_detail": "blue pajama pants with a faded star pattern",
   "tags": [
-   "horrorshorts",
-   "suspense",
-   "phonethriller",
-   "dread",
-   "nightmare",
-   "mystery",
-   "twistiplot"
+   "securitycam",
+   "sleepparalysis",
+   "doppelganger",
+   "smarthome",
+   "nightterror",
+   "glitch"
   ]
  },
- "theme": "your own phone number texts you at 3 AM with rules you must obey",
- "next_part": 6,
+ "theme": "your baby-monitor style camera app shows your bed with someone sleeping in it",
+ "next_part": 2,
  "recaps": [
-  "Part 1: You wake up at 3:03 AM to your phone buzzing with a text from your own number warning you not to look in the mirror.",
-  "Part 2: You received a warning text from your own number about something walking up the stairs and locked your door.",
-  "Part 3: You hid in the closet from the entity outside, receiving a terrifying photo of the back of your head.",
-  "Part 4: You received a final message in the closet offering a choice to survive before the door opened.",
-  "Part 5: You stepped out of the closet into the empty bedroom, only to feel a cold hand grab your shoulder in the dark."
+  "Part 1: You woke up at 2:45 AM, checked your bedroom security camera on your phone, and saw a heavy arm drape over your sleeping legs."
  ],
- "choice": "Turn around quickly",
- "started": "2026-12-26",
- "clock_add": 2909
+ "choice": "Wake up your partner",
+ "started": "2026-12-31",
+ "clock_add": 611
 }
