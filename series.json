@@ -47,11 +47,12 @@
   ]
  },
  "theme": "your baby-monitor style camera app shows your bed with someone sleeping in it",
- "next_part": 2,
+ "next_part": 3,
  "recaps": [
-  "Part 1: You woke up at 2:45 AM, checked your bedroom security camera on your phone, and saw a heavy arm drape over your sleeping legs."
+  "Part 1: You woke up at 2:45 AM, checked your bedroom security camera on your phone, and saw a heavy arm drape over your sleeping legs.",
+  "Part 2: You nudged your freezing partner in bed, only for your phone screen to refresh and reveal an empty bed."
  ],
- "choice": "Wake up your partner",
+ "choice": "Drop the phone",
  "started": "2026-12-31",
- "clock_add": 611
+ "clock_add": 1181
 }
